@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Logo from "./Logo";
-import { ARCSCAN, switchToArc } from "@/lib/arcNetwork";
+import { ARCSCAN, buildArcNetworkConnection } from "@/lib/arcNetwork";
 
 interface HeaderProps {
   account: string;
@@ -65,7 +65,7 @@ export default function Header({ account, balance, chainOk, connecting, onConnec
               {!chainOk && (
                 <button
                   type="button"
-                  onClick={() => switchToArc().catch(() => {})}
+                  onClick={() => buildArcNetworkConnection().catch(() => {})}
                   className="btn btn--sm"
                   style={{ borderColor: "var(--bad)", color: "var(--bad)" }}
                 >

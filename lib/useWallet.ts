@@ -3,7 +3,7 @@
 import { ethers } from "ethers";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ensureDiscovered, pickDetail, pickProvider, setChosenRdns, type Eip1193Provider } from "./wallet";
-import { ARC_CHAIN_HEX, ARC_RPC, switchToArc } from "./arcNetwork";
+import { ARC_CHAIN_HEX, ARC_RPC, buildArcNetworkConnection } from "./arcNetwork";
 
 // Flag persisted in localStorage when the user explicitly disconnects, so we
 // don't silently re-attach on the next page load. Keyed off the same wallet
@@ -94,7 +94,7 @@ export function useWallet() {
       setAccount(accs[0]);
       subscribe(inj); // listen to the wallet we actually connected to
       try {
-        await switchToArc(inj);
+        await buildArcNetworkConnection(inj);
       } catch {
         /* user declined the network switch — still finish connecting */
       }

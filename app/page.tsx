@@ -5,7 +5,7 @@ import { ethers } from "ethers";
 import Header from "@/components/Header";
 import FrameCard from "@/components/FrameCard";
 import { useWallet } from "@/lib/useWallet";
-import { ARCSCAN, switchToArc } from "@/lib/arcNetwork";
+import { ARCSCAN, buildArcNetworkConnection } from "@/lib/arcNetwork";
 import { pickProvider } from "@/lib/wallet";
 import {
   CONTRACT_ADDRESS,
@@ -119,7 +119,7 @@ export default function Home() {
   async function writeContract() {
     const inj = pickProvider();
     if (!inj) throw new Error("No wallet found");
-    await switchToArc(inj);
+    await buildArcNetworkConnection(inj);
     const provider = new ethers.BrowserProvider(inj);
     const signer = await provider.getSigner(account);
     return new ethers.Contract(CONTRACT_ADDRESS, FRAMECUT_ABI, signer);
